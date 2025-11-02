@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    container_name: cocoindex-postgres
+    restart: no      # Opções possíveis de restart:
+                     # no             -> não reinicia automaticamente
+                     # always         -> reinicia sempre
+                     # on-failure[:n] -> reinicia apenas em caso de falha, opcionalmente até n vezes
+                     # unless-stopped -> reinicia sempre, exceto se parado manualmente
+    environment:
+      POSTGRES_DB: cocoindex
+      POSTGRES_USER: cocoindex
+      POSTGRES_PASSWORD: cocoindex
+    ports:
+      - "5439:5432"
+    volumes:
+      - postgres_rag_delphi:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cocoindex -d cocoindex"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_rag_delphi:

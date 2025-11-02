@@ -1,0 +1,40 @@
+# Dependências do projeto CocoIndex
+# Para instalar: pip install -r requirements.txt
+# IMPORTANTE: Instale primeiro o PyTorch para CPU: 
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+# Framework principal
+cocoindex==0.3.1
+
+# Embeddings de texto
+sentence-transformers>=2.0.0
+
+# Banco de dados
+psycopg2-binary>=2.9.0
+
+# Utilitários
+python-dotenv>=1.0.0
+click>=8.1.0
+rich>=14.0.0
+numpy>=1.23.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Transformers e HuggingFace
+transformers>=4.21.0
+huggingface-hub>=0.20.0
+tokenizers>=0.13.0
+safetensors>=0.3.0
+
+# Outras dependências
+tqdm>=4.64.0
+pillow>=9.0.0
+typing-extensions>=4.5.0
+watchfiles>=0.18.0
+psutil>=5.9.0
+anyio>=4.0.0
+filelock>=3.0.0
+fsspec>=2023.5.0
+markdown-it-py>=2.2.0
+regex>=2023.0.0
+requests>=2.25.0
